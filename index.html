@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema com 2FA e Cadastro Interno</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Tela de Login -->
+        <div id="login-view" class="view active">
+            <h2>Fazer Login</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Seu E-mail" required>
+                <input type="password" id="login-password" placeholder="Sua Senha" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p style="margin-top: 15px;">Não tem uma conta? <a href="#" id="go-to-register">Cadastre-se</a></p>
+        </div>
+
+        <!-- Tela de Cadastro do Usuário (Dono do Sistema) -->
+        <div id="register-view" class="view">
+            <h2>Criar Conta</h2>
+            <form id="register-form">
+                <input type="text" id="register-name" placeholder="Seu Nome Completo" required>
+                <input type="email" id="register-email" placeholder="Seu E-mail" required>
+                <input type="password" id="register-password" placeholder="Crie uma Senha" required>
+                <button type="submit">Cadastrar</button>
+            </form>
+            <p style="margin-top: 15px;">Já possui conta? <a href="#" id="go-to-login">Faça Login</a></p>
+        </div>
+
+        <!-- Tela de Verificação 2FA -->
+        <div id="two-factor-view" class="view">
+            <h2>Segurança</h2>
+            <p>Insira o código de 6 dígitos simulado no alerta.</p>
+            <form id="two-factor-form">
+                <input type="text" id="two-factor-code" placeholder="000000" maxlength="6" required>
+                <button type="submit">Verificar</button>
+            </form>
+            <p style="margin-top: 15px;"><a href="#" id="cancel-2fa">Cancelar e voltar</a></p>
+        </div>
+
+        <!-- Painel do Usuário (Onde ele cadastra outras pessoas) -->
+        <div id="dashboard-view" class="view">
+            <h2>Olá, <span id="user-name-display"></span>!</h2>
+            <p>Você está logado no sistema.</p>
+
+            <hr>
+
+            <!-- Formulário para cadastrar pessoas no sistema -->
+            <h3>Cadastrar Nova Pessoa</h3>
+            <form id="add-person-form">
+                <input type="text" id="person-name" placeholder="Nome da pessoa" required>
+                <input type="email" id="person-email" placeholder="E-mail da pessoa" required>
+                <button type="submit">Adicionar Pessoa</button>
+            </form>
+
+            <hr>
+
+            <!-- Lista de Pessoas Cadastradas -->
+            <h3>Pessoas Cadastradas</h3>
+            <ul id="people-list" class="people-list">
+                <!-- As pessoas aparecerão aqui via JavaScript -->
+            </ul>
+
+            <button id="logout-btn" class="logout-btn">Sair da Conta</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
